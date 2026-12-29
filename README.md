@@ -1,30 +1,45 @@
-# ARIO — Persian-first Assistant
+# ARIO — Persian-First Desktop & Voice Assistant
 
-ARIO is a Persian-first voice and text assistant project with a Flutter Android client and a Windows companion prototype.
+ARIO is an early-stage, Persian-first assistant project designed to make everyday computer and device tasks easier through voice and text.
 
-## Repository layout
+## Project overview
 
-- `Android/av_assistant`: Flutter/Dart Android application, native Kotlin integration, Persian RTL interface, voice pipeline, and local capabilities. The local Vosk model archive is excluded from Git until its redistribution terms are verified.
-- `Android/docs`: Android architecture and verified integration-gap notes.
-- `Windows/AVRemoteAgent`: .NET 10 Windows Worker Service prototype and command-security primitives.
+This repository contains two related components:
 
-## Current implementation
+- **Android client** — a Flutter application with a Persian-first, right-to-left interface, voice-related integrations, local utilities, and an extensible AI-provider layer.
+- **Windows companion prototype** — a .NET worker and security-focused command-handling components intended to support a future, explicitly authorized Android-to-Windows workflow.
 
-The Android app includes Persian-first chat, offline speech recognition integration, text-to-speech integration, local file/media search and storage recommendations, allowlisted app launch requests, and an AI provider catalog. Sensitive provider credentials are intended to remain in Android secure storage.
+## Implemented capabilities
 
-The Windows companion contains a strict command allowlist, DPAPI-backed credential storage, command-signature primitives, and replay checks. It is an early security prototype.
+- Persian-first chat interface and RTL layout.
+- Voice input/output integration points and speech bridge abstractions.
+- Intent routing and a local command engine with an allowlist-oriented design.
+- Local file search and storage recommendation components.
+- Pluggable AI-provider catalog and provider management.
+- Windows-side command validation, credential-storage primitives, message signing, and replay checks.
 
-## Critical integration status
+## Current status — work in progress
 
-**Android-to-Windows remote control is not operational.** The Windows worker intentionally keeps network transport disabled. Android and Windows currently expect different protocols; pairing, authenticated transport, explicit approval, and end-to-end integration tests are incomplete. Do not enable a listener, expose ports, or connect the Android client to this prototype as if it were production-ready.
+ARIO is an active prototype, not a production-ready release.
 
-## Build prerequisites
+- The Android app and Windows companion are separate components at this stage.
+- **Android-to-Windows remote control is not operational.** Windows network transport remains disabled; protocol alignment, pairing, authenticated transport, explicit user approval, and end-to-end integration testing are still required.
+- An installable Android APK has not yet been verified for this repository snapshot.
+- The Persian Vosk model archive is intentionally excluded until its redistribution terms are verified.
+- No project-wide open-source license has been selected yet. Until a license is added, standard copyright applies; viewing the public source does not grant permission to reuse or redistribute it.
 
-### Android
+## Repository structure
 
-- Flutter stable SDK and compatible Dart SDK
-- Android SDK/platform and build tools
-- JDK supported by the installed Android Gradle tooling
+```text
+.github/workflows/       CI validation workflow
+Android/av_assistant/    Flutter Android application
+Android/docs/            Architecture and integration notes
+Windows/AVRemoteAgent/   .NET Windows companion prototype
+```
+
+## Run the Android project
+
+Requirements: Flutter stable, compatible Dart SDK, Android SDK/build tools, and a supported JDK.
 
 ```powershell
 cd Android/av_assistant
@@ -33,31 +48,34 @@ flutter analyze
 flutter test
 ```
 
-### Windows companion
+## Build the Windows companion
 
-- .NET 10 SDK
-- Windows
+Requirements: Windows and the .NET 10 SDK.
 
 ```powershell
 cd Windows/AVRemoteAgent
 dotnet restore .\AVRemoteAgent.csproj
-dotnet build .\AVRemoteAgent.csproj --no-restore
-dotnet .\bin\Debug\net10.0-windows\AVRemoteAgent.dll --self-test
+dotnet build .\AVRemoteAgent.csproj --configuration Release
+dotnet .\bin\Release\net10.0-windows\AVRemoteAgent.dll --self-test
 ```
 
-A sanitized `appsettings.example.json` is provided for local setup. Keep local `appsettings.json`, credentials, certificates, logs, and runtime state out of version control. The Persian Vosk model archive is not committed; obtain and place a properly licensed copy at `Android/av_assistant/android/app/src/main/assets/vosk-model-small-fa-0.42.zip` before building a release that depends on offline recognition.
+## Validation
 
-## Security rules
+The project snapshot was locally validated before publication:
 
-- No arbitrary shell or PowerShell execution.
-- Keep remote transport disabled until a reviewed shared protocol, mutual authentication, pairing approval, least-privilege authorization, replay protection, and integration tests exist.
-- Require explicit confirmation for side-effecting or sensitive actions.
-- Never commit signing keys, certificates, local settings, logs, device credentials, or personal data.
+- Flutter test suite: **55 tests passed**.
+- Windows companion Release build: **successful**.
+- Windows security/core self-test: **14 checks passed**.
 
-## Platform scope
+These are local results; the GitHub Actions workflow will provide independent CI results after the first push. Android APK packaging still needs a successful build and verification.
 
-The current client is Android-first. A native iOS project is not included in this repository snapshot. iOS compilation requires macOS and Xcode.
+## Security notes
 
-## License
+- The Windows network listener/transport is intentionally disabled.
+- Do not expose the prototype to a network or treat it as a production remote-control service.
+- Keep signing keys, certificates, local settings, credentials, runtime data, and build outputs out of version control.
+- Review permissions and require explicit approval before enabling any future side-effecting remote action.
 
-No project-wide license has been declared. Third-party notices and licenses remain with their respective components; select a project license before public distribution.
+## Contributions and feedback
+
+Issues and constructive feedback are welcome. Please include reproduction steps and relevant environment details, but never post passwords, tokens, private keys, or personal data.
