@@ -224,7 +224,7 @@ void vosk_recognizer_set_nlsml(VoskRecognizer *recognizer, int nlsml);
  *
  *  @param data - audio data in PCM 16-bit mono format
  *  @param length - length of the audio data
- *  @returns 1 if silence is occured and you can retrieve a new utterance with result method 
+ *  @returns 1 if silence is occured and you can retrieve a new utterance with result method
  *           0 if decoding continues
  *           -1 if exception occured */
 int vosk_recognizer_accept_waveform(VoskRecognizer *recognizer, const char *data, int length);
@@ -330,7 +330,7 @@ void vosk_batch_model_wait(VoskBatchModel *model);
 /** Creates batch recognizer object
  *  @returns recognizer object or NULL if problem occured */
 VoskBatchRecognizer *vosk_batch_recognizer_new(VoskBatchModel *model, float sample_rate);
- 
+
 /** Releases batch recognizer object */
 void vosk_batch_recognizer_free(VoskBatchRecognizer *recognizer);
 
