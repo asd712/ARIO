@@ -18,7 +18,7 @@ The Android application is the mobile client for ARIO, a Persian-first voice and
 
 Requirements: Flutter stable, Android SDK/build tools, JDK 17+, and the Android Gradle versions configured in `android/`.
 
-The large Persian Vosk model archive is not stored in Git. Download the `vosk-model-small-fa-0.42` archive from the [official Vosk model catalogue](https://alphacephei.com/vosk/models) and place it at:
+The Persian Vosk model archive (about 53.4 MB) is not stored in Git. From the repository root, run `scripts/prepare-vosk-model.ps1` to download and validate it from the [official Vosk model catalogue](https://alphacephei.com/vosk/models). The script places it at:
 
 ```text
 android/app/src/main/assets/vosk-model-small-fa-0.42.zip
@@ -50,7 +50,7 @@ The Android client includes protocol and secure-storage building blocks for futu
 
 ## Project layout
 
-- `lib/` — Flutter application and assistant services.
-- `android/` — Android launcher and native Kotlin integrations.
-- `test/` — Flutter tests.
-- `THIRD_PARTY_NOTICES.md` — model and asset attribution.
+- `lib/` â€” Flutter application and assistant services.
+- `android/` â€” Android launcher and native Kotlin integrations.
+- `test/` â€” Flutter tests.
+- `THIRD_PARTY_NOTICES.md` â€” model and asset attribution.

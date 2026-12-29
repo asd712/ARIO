@@ -1,37 +1,40 @@
-# AV Windows Offline Voice Pipeline
+# ARIO Windows Offline Voice Pipeline
 
 ## Implemented
 
-- Native Windows Runner channel: \`av/windows_voice\`.
-- Native event stream: \`av/windows_voice_events\`.
-- TinyASR static library built for x64 MSVC and linked into the Windows runner.
-- Models are loaded from \`%LOCALAPPDATA%\AVAssistant\Models\`:
-  - \`en-fa.tzf\`
-  - \`silero_vad.onnx\`
-  - \`tinypar.tpar\`
-  - \`tinylid.bin\`
-- The microphone capture path uses WinMM at 16 kHz, mono, 16-bit PCM.
-- The first audio segment is passed through VAD and language identification. A session is then created for either \`fa\` or \`en\`.
-- Streaming partial/committed text is translated into AV chat events.
-- Audio is processed in memory; this path does not save microphone recordings or send audio to a cloud service.
-- Capture is stopped and native resources are released when the app closes.
+- Native Windows runner channels: `av/windows_voice` and `av/windows_voice_events`.
+- Offline Persian speech recognition through the Vosk C API (Windows x64 runtime `v0.3.45`).
+- The same Persian acoustic model used by Android: `vosk-model-small-fa-0.42`.
+- Microphone capture uses WinMM at 16 kHz, mono, 16-bit PCM.
+- Partial recognition text is streamed into the ARIO interface; final text is emitted when listening stops.
+- The Vosk runtime DLLs are copied beside the Windows executable.
+- CMake extracts the model archive and copies the model directory into `models/vosk-model-small-fa-0.42` beside the executable.
+- Audio is processed locally; this path does not save microphone recordings or send audio to a cloud service.
 
-## Current limitations
+## Build prerequisites
 
-- TinyASR recognizes one language per session. Language identification selects Persian or English near the beginning of each utterance; it does not switch languages word by word.
-- Windows Persian text-to-speech is not connected yet. The Windows TTS bridge currently reports unavailable rather than pretending speech playback works.
-- Capture currently requests 16 kHz mono PCM from the Windows input mapper. A device that cannot provide that format may fail to start; a resampling fallback is not yet implemented.
-- Real-microphone end-to-end testing still needs to be performed by explicitly starting the microphone in AV.
+From the repository root, run `scripts/prepare-vosk-model.ps1` to download and validate the official model archive. It places the file at:
+
+`android/app/src/main/assets/vosk-model-small-fa-0.42.zip`
+
+The archive is intentionally excluded from Git history. Download it from the official [Vosk model catalogue](https://alphacephei.com/vosk/models). Then run from `Android/av_assistant`:
+
+```powershell
+flutter pub get
+flutter build windows --release
+```
+
+The Windows release output contains the Vosk runtime DLLs and the extracted Persian model directory. Do not distribute the executable without those sibling files and the `models` directory.
+
+## Scope and limitations
+
+- This configuration uses the Persian model only. Automatic Persian/English language detection from the previous TinyASR pipeline is not included.
+- Windows Persian text-to-speech is not connected yet; the Windows TTS bridge reports unavailable instead of pretending speech playback works.
+- Microphone capture currently requests 16 kHz mono PCM from the Windows input mapper. A device that cannot provide that format may fail to start; a resampling fallback is not implemented.
+- A real-microphone end-to-end listening test is still required on the target Windows device.
 
 ## Licensing
 
-TinyASR is GPL-3.0-or-later and includes an additional app-store permission file. Before distributing AV with the library or model files, review the GPL source-distribution and license-notice requirements.
-
-## Build
-
-From the Flutter app directory:
-
-\`\`\`powershell
-flutter build windows --debug
-flutter test test\\windows_automation_bridge_test.dart
-\`\`\`
+- Vosk API and the Persian Vosk model are distributed under Apache License 2.0; see `THIRD_PARTY_NOTICES.md` and `THIRD_PARTY_LICENSES/Apache-2.0.txt`.
+- The vendored Windows runtime is the upstream Vosk `v0.3.45` Windows x64 release. Its accompanying MinGW runtime DLLs have separate upstream licensing terms; preserve the notices in `third_party/vosk-win64/` when redistributing them.
+- The previous TinyASR / Tinylid GPL-3.0-or-later dependency has been removed from the Windows voice source and build configuration.

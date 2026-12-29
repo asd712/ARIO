@@ -63,3 +63,4 @@ Thumbs.db
 
 # Model archive excluded pending redistribution-license verification
 **/vosk-model-small-fa-0.42.zip
+Android/av_assistant/android/app/src/main/assets/vosk-model-small-fa-0.42.zip

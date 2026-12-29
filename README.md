@@ -1,4 +1,4 @@
-# ARIO — Persian-First Voice Assistant for Android & Windows
+# ARIO â€” Persian-First Voice Assistant for Android & Windows
 
 [![ARIO validation](https://github.com/asd712/ARIO/actions/workflows/ci.yml/badge.svg)](https://github.com/asd712/ARIO/actions/workflows/ci.yml)
 
@@ -17,7 +17,7 @@ Working, installable Android and Windows builds have been verified on the develo
 ## Implemented capabilities
 
 - Persian chat experience and RTL interface.
-- Voice capture and speech input/output integration.
+- Voice capture and offline Persian speech input; Android Persian text-to-speech integration.
 - Intent routing and an allowlist-oriented local command engine.
 - Desktop application launching and local file-discovery components.
 - Storage and device-management helper workflows.
@@ -59,7 +59,7 @@ flutter build apk --debug
 
 ### Windows desktop
 
-Requirements: Flutter stable and Visual Studio C++ desktop build tools. The native Windows voice bridge also links the TinyASR engine at `third_party/tinyasr`.
+Requirements: Flutter stable and Visual Studio C++ desktop build tools. The native Windows voice bridge uses the Vosk API runtime in `third_party/vosk-win64`. Run `scripts/prepare-vosk-model.ps1` from the repository root before building; it downloads and validates the official Persian model archive, which the Windows build extracts beside the executable.
 
 ```powershell
 cd Android/av_assistant
@@ -91,7 +91,7 @@ The Windows companion keeps remote transport hard-disabled. Future Android-to-Wi
 ## Third-party components
 
 - The Persian Vosk model (`vosk-model-small-fa-0.42`) is distributed under Apache License 2.0. Its license text is included in `Android/av_assistant/THIRD_PARTY_LICENSES/`.
-- The Windows native speech bridge uses TinyASR, licensed under GPL-3.0-or-later. Its corresponding source and license must accompany redistributable Windows builds. The corresponding TinyASR source is maintained separately and must be placed under `third_party/tinyasr` when preparing a redistributable Windows build.
+- The Windows native speech bridge uses the Vosk API `v0.3.45` and the Persian Vosk model. Vosk API and model licensing is documented as Apache License 2.0. The official Windows package also contains MinGW runtime DLLs with separate license terms; preserve the notices in `third_party/vosk-win64/licenses/`.
 - See `Android/av_assistant/THIRD_PARTY_NOTICES.md` for attribution and additional notices.
 
 ## License
