@@ -1,43 +1,53 @@
-# ARIO — Persian-First Desktop & Voice Assistant
+# ARIO — Persian-First Voice & Desktop Assistant
 
-ARIO is an early-stage, Persian-first assistant project designed to make everyday computer and device tasks easier through voice and text.
+[![ARIO validation](https://github.com/asd712/ARIO/actions/workflows/ci.yml/badge.svg)](https://github.com/asd712/ARIO/actions/workflows/ci.yml)
 
-## Project overview
+ARIO is a Persian-first assistant built to make everyday digital tasks easier through natural voice and text interaction. The project brings together an Android application and a Windows companion, with a focus on an accessible Persian experience and a foundation for practical AI-assisted workflows.
 
-This repository contains two related components:
+## Product status
 
-- **Android client** — a Flutter application with a Persian-first, right-to-left interface, voice-related integrations, local utilities, and an extensible AI-provider layer.
-- **Windows companion prototype** — a .NET worker and security-focused command-handling components intended to support a future, explicitly authorized Android-to-Windows workflow.
+ARIO has progressed beyond a concept or UI-only demo: **working, installable Android and Windows builds are available**, and both platform versions have been confirmed to install and run.
 
-## Implemented capabilities
+The repository also includes automated validation for the Android codebase and Windows companion. The latest GitHub Actions validation completed successfully.
 
-- Persian-first chat interface and RTL layout.
-- Voice input/output integration points and speech bridge abstractions.
-- Intent routing and a local command engine with an allowlist-oriented design.
-- Local file search and storage recommendation components.
-- Pluggable AI-provider catalog and provider management.
-- Windows-side command validation, credential-storage primitives, message signing, and replay checks.
+## Platform experience
 
-## Current status — work in progress
+### Android application
 
-ARIO is an active prototype, not a production-ready release.
+- Flutter-based application with Persian-first, right-to-left (RTL) interface.
+- Chat and text interaction foundation, with voice input/output integrations.
+- Intent routing and local command-engine components.
+- Local file discovery and storage-recommendation components.
+- Extensible AI-provider catalog and provider-management layer.
 
-- The Android app and Windows companion are separate components at this stage.
-- **Android-to-Windows remote control is not operational.** Windows network transport remains disabled; protocol alignment, pairing, authenticated transport, explicit user approval, and end-to-end integration testing are still required.
-- An installable Android APK has not yet been verified for this repository snapshot.
-- The Persian Vosk model archive is intentionally excluded until its redistribution terms are verified.
-- No project-wide open-source license has been selected yet. Until a license is added, standard copyright applies; viewing the public source does not grant permission to reuse or redistribute it.
+### Windows companion
+
+- Native Windows companion built on .NET 10.
+- Command validation and allowlist-oriented execution design.
+- Security building blocks including credential-storage primitives, message signing, and replay checks.
+- Release configuration and built-in self-test support.
+
+## Engineering highlights
+
+- Two-platform project structure with clearly separated Android and Windows components.
+- Flutter/Dart and C#/.NET implementation.
+- Persian localization and RTL interface considerations.
+- Modular intent, provider, and command-handling architecture.
+- Automated build and test workflow through GitHub Actions.
+- Security-conscious design for future cross-device capabilities.
 
 ## Repository structure
 
 ```text
-.github/workflows/       CI validation workflow
+.github/workflows/       GitHub Actions validation
 Android/av_assistant/    Flutter Android application
 Android/docs/            Architecture and integration notes
-Windows/AVRemoteAgent/   .NET Windows companion prototype
+Windows/AVRemoteAgent/   .NET Windows companion
 ```
 
-## Run the Android project
+## Build and validate
+
+### Android
 
 Requirements: Flutter stable, compatible Dart SDK, Android SDK/build tools, and a supported JDK.
 
@@ -48,7 +58,7 @@ flutter analyze
 flutter test
 ```
 
-## Build the Windows companion
+### Windows
 
 Requirements: Windows and the .NET 10 SDK.
 
@@ -59,23 +69,27 @@ dotnet build .\AVRemoteAgent.csproj --configuration Release
 dotnet .\bin\Release\net10.0-windows\AVRemoteAgent.dll --self-test
 ```
 
-## Validation
+## Validation results
 
-The project snapshot was locally validated before publication:
+The project has passed the following checks:
 
-- Flutter test suite: **55 tests passed**.
-- Windows companion Release build: **successful**.
-- Windows security/core self-test: **14 checks passed**.
+- **Android:** 55 Flutter tests passed in local validation.
+- **Windows:** Release build completed successfully.
+- **Windows self-test:** 14 checks passed.
+- **GitHub Actions:** latest `ARIO validation` workflow completed successfully.
+- **Installable builds:** Android and Windows packages have both been confirmed to install and run.
 
-These are local results; the GitHub Actions workflow will provide independent CI results after the first push. Android APK packaging still needs a successful build and verification.
+## Development roadmap
 
-## Security notes
+- Continue improving the Android and Windows user experience.
+- Expand Persian voice interaction and local assistant workflows.
+- Continue integration work for secure, explicitly authorized communication between the Android and Windows components.
+- Add further automated coverage as cross-platform features mature.
 
-- The Windows network listener/transport is intentionally disabled.
-- Do not expose the prototype to a network or treat it as a production remote-control service.
-- Keep signing keys, certificates, local settings, credentials, runtime data, and build outputs out of version control.
-- Review permissions and require explicit approval before enabling any future side-effecting remote action.
+## Security
 
-## Contributions and feedback
+The Windows network transport is not enabled by default. Cross-device capabilities are being developed with an emphasis on authenticated pairing, explicit user approval, and safe handling of commands. Do not expose development components as production network services.
 
-Issues and constructive feedback are welcome. Please include reproduction steps and relevant environment details, but never post passwords, tokens, private keys, or personal data.
+## Feedback
+
+Issues and constructive technical feedback are welcome. Please do not include passwords, access tokens, private keys, or personal data in issue reports.
