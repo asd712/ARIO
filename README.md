@@ -1,46 +1,44 @@
-# ARIO — Persian-First Voice & Desktop Assistant
+# ARIO — Persian-First Voice Assistant for Android & Windows
 
 [![ARIO validation](https://github.com/asd712/ARIO/actions/workflows/ci.yml/badge.svg)](https://github.com/asd712/ARIO/actions/workflows/ci.yml)
 
-ARIO is a Persian-first assistant built to make everyday digital tasks easier through natural voice and text interaction. The project brings together an Android application and a Windows companion, with a focus on an accessible Persian experience and a foundation for practical AI-assisted workflows.
+ARIO is a Persian-first voice and text assistant designed to make everyday computer and device tasks easier. It combines an Android application, a Windows desktop client, and a .NET Windows companion, with a focus on natural Persian interaction and practical local workflows.
 
-## Product status
+![ARIO Windows desktop application](docs/screenshots/ario-windows-desktop.png)
 
-ARIO has progressed beyond a concept or UI-only demo: **working, installable Android and Windows builds are available**, and both platform versions have been confirmed to install and run.
+## Product at a glance
 
-The repository also includes automated validation for the Android codebase and Windows companion. The latest GitHub Actions validation completed successfully.
+- **Android application:** Flutter client with Persian-first right-to-left interface, chat, voice interaction, and local assistant workflows.
+- **Windows desktop:** Flutter desktop client with a native Windows bridge for desktop interaction and speech features.
+- **Windows companion:** .NET 10 worker containing command-validation and device-security building blocks for future cross-device workflows.
 
-## Platform experience
+Working, installable Android and Windows builds have been verified on the development machine.
 
-### Android application
+## Implemented capabilities
 
-- Flutter-based application with Persian-first, right-to-left (RTL) interface.
-- Chat and text interaction foundation, with voice input/output integrations.
-- Intent routing and local command-engine components.
-- Local file discovery and storage-recommendation components.
-- Extensible AI-provider catalog and provider-management layer.
+- Persian chat experience and RTL interface.
+- Voice capture and speech input/output integration.
+- Intent routing and an allowlist-oriented local command engine.
+- Desktop application launching and local file-discovery components.
+- Storage and device-management helper workflows.
+- Extensible AI-provider catalog and provider configuration.
+- Windows-side command validation, protected credential storage, message signing, and replay checks.
+- Shared Android/Windows project structure with automated Flutter and .NET validation.
 
-### Windows companion
+## Technology
 
-- Native Windows companion built on .NET 10.
-- Command validation and allowlist-oriented execution design.
-- Security building blocks including credential-storage primitives, message signing, and replay checks.
-- Release configuration and built-in self-test support.
-
-## Engineering highlights
-
-- Two-platform project structure with clearly separated Android and Windows components.
-- Flutter/Dart and C#/.NET implementation.
-- Persian localization and RTL interface considerations.
-- Modular intent, provider, and command-handling architecture.
-- Automated build and test workflow through GitHub Actions.
-- Security-conscious design for future cross-device capabilities.
+- Flutter and Dart for the cross-platform client.
+- Kotlin/Android integration for mobile capabilities.
+- C++/Win32 native bridge for Windows desktop integration.
+- C# and .NET 10 for the Windows companion.
+- Local speech-engine integrations and modular AI-provider architecture.
+- GitHub Actions for automated tests and build validation.
 
 ## Repository structure
 
 ```text
-.github/workflows/       GitHub Actions validation
-Android/av_assistant/    Flutter Android application
+.github/workflows/       CI validation
+Android/av_assistant/    Flutter Android and Windows desktop client
 Android/docs/            Architecture and integration notes
 Windows/AVRemoteAgent/   .NET Windows companion
 ```
@@ -49,47 +47,53 @@ Windows/AVRemoteAgent/   .NET Windows companion
 
 ### Android
 
-Requirements: Flutter stable, compatible Dart SDK, Android SDK/build tools, and a supported JDK.
+Requirements: Flutter stable, Android SDK/build tools, JDK 17+, and the Android Gradle tooling versions in the project wrapper.
 
 ```powershell
 cd Android/av_assistant
 flutter pub get
 flutter analyze
 flutter test
+flutter build apk --debug
 ```
 
-### Windows
+### Windows desktop
+
+Requirements: Flutter stable and Visual Studio C++ desktop build tools. The native Windows voice bridge also links the TinyASR engine at `third_party/tinyasr`.
+
+```powershell
+cd Android/av_assistant
+flutter build windows --release
+```
+
+### Windows companion
 
 Requirements: Windows and the .NET 10 SDK.
 
 ```powershell
 cd Windows/AVRemoteAgent
-dotnet restore .\AVRemoteAgent.csproj
 dotnet build .\AVRemoteAgent.csproj --configuration Release
 dotnet .\bin\Release\net10.0-windows\AVRemoteAgent.dll --self-test
 ```
 
-## Validation results
+## Validation
 
-The project has passed the following checks:
-
-- **Android:** 55 Flutter tests passed in local validation.
-- **Windows:** Release build completed successfully.
-- **Windows self-test:** 14 checks passed.
+- **Flutter tests:** 55 passed in local validation.
+- **Windows companion:** Release build succeeded.
+- **Windows companion self-test:** 14 checks passed.
 - **GitHub Actions:** latest `ARIO validation` workflow completed successfully.
-- **Installable builds:** Android and Windows packages have both been confirmed to install and run.
+- **Application builds:** Android and Windows installable builds have been verified on the development machine.
 
-## Development roadmap
+## Security and integration
 
-- Continue improving the Android and Windows user experience.
-- Expand Persian voice interaction and local assistant workflows.
-- Continue integration work for secure, explicitly authorized communication between the Android and Windows components.
-- Add further automated coverage as cross-platform features mature.
+The Windows companion keeps remote transport hard-disabled. Future Android-to-Windows communication is being developed around authenticated pairing, explicit user approval, and safe command authorization. The current security self-tests validate local command and credential primitives; they do not claim end-to-end remote transport security.
 
-## Security
+## Third-party components
 
-The Windows network transport is not enabled by default. Cross-device capabilities are being developed with an emphasis on authenticated pairing, explicit user approval, and safe handling of commands. Do not expose development components as production network services.
+- The Persian Vosk model (`vosk-model-small-fa-0.42`) is distributed under Apache License 2.0. Its license text is included in `Android/av_assistant/THIRD_PARTY_LICENSES/`.
+- The Windows native speech bridge uses TinyASR, licensed under GPL-3.0-or-later. Its corresponding source and license must accompany redistributable Windows builds. The corresponding TinyASR source is maintained separately and must be placed under `third_party/tinyasr` when preparing a redistributable Windows build.
+- See `Android/av_assistant/THIRD_PARTY_NOTICES.md` for attribution and additional notices.
 
-## Feedback
+## License
 
-Issues and constructive technical feedback are welcome. Please do not include passwords, access tokens, private keys, or personal data in issue reports.
+No project-wide open-source license has been selected. All rights remain with their respective owners; public visibility does not grant permission to reuse or redistribute the project source.
