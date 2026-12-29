@@ -1,0 +1,52 @@
+# Build outputs
+bin/
+obj/
+.vs/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# IDE and local tooling
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+secrets/
+**/secrets/
+*.secrets.json
+secrets.*.json
+local.settings.json
+
+# Certificates, private keys, and local credential stores
+*.pfx
+*.p12
+*.p7b
+*.p7c
+*.pem
+*.key
+*.cer
+*.crt
+*.dat
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime logs and diagnostics
+*.log
+logs/
+**/logs/
+
+# Local backups and temporary files
+*.backup*
+*.bak
+*.old
+*.tmp
+*.temp
+*~
