@@ -2,11 +2,10 @@ allprojects {
     repositories {
         exclusiveContent {
             forRepository {
-                maven { url = uri("https://storage.flutter-io.cn/download.flutter.io") }
+                maven { url = uri("https://storage.googleapis.com/download.flutter.io") }
             }
             filter { includeGroup("io.flutter") }
         }
-        maven { url = uri("https://maven.aliyun.com/repository/google") }
         google()
         maven { url = uri("https://repo1.maven.org/maven2") }
         mavenCentral()
