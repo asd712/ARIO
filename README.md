@@ -1,4 +1,4 @@
-﻿# ARIO â€” Persian-First Voice Assistant for Android & Windows
+# ARIO — Persian-first voice assistant for Android & Windows
 
 [![ARIO validation](https://github.com/asd712/ARIO/actions/workflows/ci.yml/badge.svg)](https://github.com/asd712/ARIO/actions/workflows/ci.yml)
 
@@ -86,13 +86,16 @@ dotnet .\bin\Release\net10.0-windows\AVRemoteAgent.dll --self-test
 
 ## Release status
 
-- **Windows:** `v0.1.0` preview assets (`ARIO-Windows-x64.zip` and its SHA-256 file) are uploaded to a GitHub Release draft. The package is portable and is not a Setup.exe installer.
-- **Android:** the APK currently attached to the draft is the earlier signed preview and still uses the former provisional application ID. The source now uses `io.github.asd712.ario` with launcher label `AV Android`; the updated release build compiles and 55 Flutter tests pass, but its newly signed APK and checksum are still pending. Do not distribute the currently attached APK as the updated-identity build.
-- **Device verification:** microphone compatibility and Persian speech output still need confirmation on the intended target devices.
-- **Windows voice scope:** offline Persian Vosk input is included; automatic Persian/English detection and Windows text-to-speech are not included in this preview.
-- **Cross-device scope:** the Windows companion keeps remote transport disabled; the current security tests cover local primitives, not end-to-end remote communication.
+The public `v0.1.0` preview release is available on [GitHub Releases](https://github.com/asd712/ARIO/releases/tag/v0.1.0).
 
-The release remains a draft until the updated-identity APK is signed and verified, and device-level audio checks are complete.
+- **Windows:** the portable x64 ZIP and its SHA-256 checksum are published. This is a portable package, not a Setup.exe installer.
+- **Android:** the updated signed preview APK uses application ID `io.github.asd712.ario`, launcher label `AV Android`, version `0.1.0` (versionCode `1`), and supports `arm64-v8a`, `armeabi-v7a`, and `x86_64`. APK signature and alignment checks passed locally. Current asset availability and download links are listed on the GitHub Release page.
+- **Automated validation:** 55 Flutter tests passed locally. The Windows companion Release build and its 14 self-test checks passed.
+- **Device verification:** microphone capture, Persian speech recognition, and Persian text-to-speech still require testing on physical target devices.
+- **Windows voice scope:** offline Persian Vosk input is included; automatic Persian/English detection and Windows text-to-speech are not included in this preview.
+- **Cross-device scope:** the Windows companion keeps remote transport disabled; current security tests cover local primitives, not end-to-end remote communication.
+
+This is an early preview. Physical-device audio compatibility and end-to-end cross-device communication are not claimed as verified.
 ## Security and integration
 
 The Windows companion keeps remote transport hard-disabled. Future Android-to-Windows communication is being developed around authenticated pairing, explicit user approval, and safe command authorization. The current security self-tests validate local command and credential primitives; they do not claim end-to-end remote transport security.
