@@ -1,4 +1,4 @@
-package com.example.av_assistant
+﻿package io.github.asd712.ario
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -89,7 +89,7 @@ class AVMainActivity : FlutterActivity(), RecognitionListener {
                     "canListenOffline" -> result.success(model != null)
                     "startListening" -> {
                         if (model == null) {
-                            eventSink?.success(mapOf("type" to "error", "message" to "مدل فارسی هنوز آماده نشده است."))
+                            eventSink?.success(mapOf("type" to "error", "message" to "Ù…Ø¯Ù„ ÙØ§Ø±Ø³ÛŒ Ù‡Ù†ÙˆØ² Ø¢Ù…Ø§Ø¯Ù‡ Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª."))
                             result.success(null)
                         } else if (ActivityCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
                             pendingStart = true
@@ -555,7 +555,7 @@ class AVMainActivity : FlutterActivity(), RecognitionListener {
                     unzipModelAsset(staging)
                     val extractedRoot = staging.listFiles()?.firstOrNull { it.isDirectory } ?: staging
                     if (!File(extractedRoot, "am/final.mdl").isFile) {
-                        throw IllegalStateException("فایل‌های مدل فارسی کامل نیستند.")
+                        throw IllegalStateException("ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ÛŒ Ù…Ø¯Ù„ ÙØ§Ø±Ø³ÛŒ Ú©Ø§Ù…Ù„ Ù†ÛŒØ³ØªÙ†Ø¯.")
                     }
                     if (modelDirectory.exists()) modelDirectory.deleteRecursively()
                     if (!extractedRoot.renameTo(modelDirectory)) {
@@ -576,7 +576,7 @@ class AVMainActivity : FlutterActivity(), RecognitionListener {
             } catch (error: Exception) {
                 runOnUiThread {
                     loadingModel = false
-                    eventSink?.success(mapOf("type" to "error", "message" to "بارگذاری مدل فارسی ناموفق بود: ${error.message ?: "خطای ناشناخته"}"))
+                    eventSink?.success(mapOf("type" to "error", "message" to "Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù…Ø¯Ù„ ÙØ§Ø±Ø³ÛŒ Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯: ${error.message ?: "Ø®Ø·Ø§ÛŒ Ù†Ø§Ø´Ù†Ø§Ø®ØªÙ‡"}"))
                 }
             }
         }
@@ -589,7 +589,7 @@ class AVMainActivity : FlutterActivity(), RecognitionListener {
                 val output = File(destination, entry.name)
                 val base = destination.canonicalPath + File.separator
                 if (!output.canonicalPath.startsWith(base)) {
-                    throw SecurityException("مسیر نامعتبر در آرشیو مدل")
+                    throw SecurityException("Ù…Ø³ÛŒØ± Ù†Ø§Ù…Ø¹ØªØ¨Ø± Ø¯Ø± Ø¢Ø±Ø´ÛŒÙˆ Ù…Ø¯Ù„")
                 }
                 if (entry.isDirectory) {
                     output.mkdirs()
@@ -624,7 +624,7 @@ class AVMainActivity : FlutterActivity(), RecognitionListener {
             speechService?.startListening(this)
             eventSink?.success(mapOf("type" to "listening"))
         } catch (error: Exception) {
-            eventSink?.success(mapOf("type" to "error", "message" to "شروع تشخیص گفتار ناموفق بود: ${error.message ?: "خطا"}"))
+            eventSink?.success(mapOf("type" to "error", "message" to "Ø´Ø±ÙˆØ¹ ØªØ´Ø®ÛŒØµ Ú¯ÙØªØ§Ø± Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯: ${error.message ?: "Ø®Ø·Ø§"}"))
         }
     }
 
@@ -656,7 +656,7 @@ class AVMainActivity : FlutterActivity(), RecognitionListener {
     }
 
     override fun onError(error: Exception?) {
-        eventSink?.success(mapOf("type" to "error", "message" to "خطای موتور گفتار: ${error?.message ?: "نامشخص"}"))
+        eventSink?.success(mapOf("type" to "error", "message" to "Ø®Ø·Ø§ÛŒ Ù…ÙˆØªÙˆØ± Ú¯ÙØªØ§Ø±: ${error?.message ?: "Ù†Ø§Ù…Ø´Ø®Øµ"}"))
     }
 
     override fun onTimeout() {
@@ -684,7 +684,7 @@ class AVMainActivity : FlutterActivity(), RecognitionListener {
                 }
             } else {
                 pendingStart = false
-                eventSink?.success(mapOf("type" to "error", "message" to "مجوز میکروفن داده نشد."))
+                eventSink?.success(mapOf("type" to "error", "message" to "Ù…Ø¬ÙˆØ² Ù…ÛŒÚ©Ø±ÙˆÙÙ† Ø¯Ø§Ø¯Ù‡ Ù†Ø´Ø¯."))
             }
         }
     }

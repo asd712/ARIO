@@ -1,6 +1,6 @@
-# ARIO Android Client
+﻿# AV Android
 
-The Android application is the mobile client for ARIO, a Persian-first voice and text assistant. It is built with Flutter and native Kotlin integrations.
+AV Android is the Android client for the AV brand: a Persian-first voice and text assistant. It is built with Flutter and native Kotlin integrations.
 
 ## Product capabilities
 
@@ -50,7 +50,7 @@ The Android client includes protocol and secure-storage building blocks for futu
 
 ## Project layout
 
-- `lib/` — Flutter application and assistant services.
-- `android/` — Android launcher and native Kotlin integrations.
-- `test/` — Flutter tests.
-- `THIRD_PARTY_NOTICES.md` — model and asset attribution.
+- `lib/` â€” Flutter application and assistant services.
+- `android/` â€” Android launcher and native Kotlin integrations.
+- `test/` â€” Flutter tests.
+- `THIRD_PARTY_NOTICES.md` â€” model and asset attribution.

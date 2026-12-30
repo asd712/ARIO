@@ -1,4 +1,4 @@
-# ARIO — Persian-First Voice Assistant for Android & Windows
+﻿# ARIO â€” Persian-First Voice Assistant for Android & Windows
 
 [![ARIO validation](https://github.com/asd712/ARIO/actions/workflows/ci.yml/badge.svg)](https://github.com/asd712/ARIO/actions/workflows/ci.yml)
 
@@ -87,12 +87,12 @@ dotnet .\bin\Release\net10.0-windows\AVRemoteAgent.dll --self-test
 ## Release status
 
 - **Windows:** `v0.1.0` preview assets (`ARIO-Windows-x64.zip` and its SHA-256 file) are uploaded to a GitHub Release draft. The package is portable and is not a Setup.exe installer.
-- **Android:** signed preview APK (`ARIO-Android-v0.1.0.apk`) and SHA-256 are attached to the GitHub Release draft. `apksigner` signature verification and `zipalign` checks pass; 55 Flutter tests pass. Package ID `com.example.av_assistant` and launcher label `AV` remain provisional and must be finalized before public distribution.
+- **Android:** signed preview APK (`ARIO-Android-v0.1.0.apk`) and SHA-256 are attached to the GitHub Release draft. `apksigner` signature verification and `zipalign` checks pass; 55 Flutter tests pass. Android application ID is `io.github.asd712.ario` and launcher label is `AV Android`.
 - **Device verification:** microphone compatibility and Persian speech output still need confirmation on the intended target devices.
 - **Windows voice scope:** offline Persian Vosk input is included; automatic Persian/English detection and Windows text-to-speech are not included in this preview.
 - **Cross-device scope:** the Windows companion keeps remote transport disabled; the current security tests cover local primitives, not end-to-end remote communication.
 
-The release remains a draft until application identity, Android permission cleanup, and device-level audio checks are complete.
+The release remains a draft until device-level audio checks are complete.
 ## Security and integration
 
 The Windows companion keeps remote transport hard-disabled. Future Android-to-Windows communication is being developed around authenticated pairing, explicit user approval, and safe command authorization. The current security self-tests validate local command and credential primitives; they do not claim end-to-end remote transport security.

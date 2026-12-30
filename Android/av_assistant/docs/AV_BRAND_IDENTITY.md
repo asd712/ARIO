@@ -1,15 +1,16 @@
-# AV — Brand Identity
+﻿# AV — Brand Identity
 
 - Brand name: **AV**
-- Android app display name: **AV**
-- Persian product name: **دستیار هوشمند AV**
+- Android app display name: **AV Android**
+- Android application ID: `io.github.asd712.ario`
+- Persian product identity: **دستیار AV**
 - Primary interaction language: Persian (fa)
 - Layout direction: right-to-left (RTL)
-- Product promise: one voice-first assistant interface for supported tasks on the Android phone and secure remote interaction with the user's Windows PC.
+- Product promise: a voice-first assistant for supported tasks on Android, with a separate Windows companion project.
 
-The previous working label ARIO in the Android scope draft is superseded by AV for the Android product identity. This naming decision does not rename or alter the Windows reference project.
+The AV brand is the product identity. ARIO remains the repository and historical working-project name; it is not the Android launcher name.
 
-## Visual direction for the first scaffold
+## Visual direction
 - Dark, high-contrast interface.
 - AV monogram as the primary brand mark.
 - Violet accent for assistant identity and voice-related surfaces.

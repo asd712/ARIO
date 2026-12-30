@@ -1,4 +1,4 @@
-package com.example.av_assistant
+﻿package io.github.asd712.ario
 
 import android.content.BroadcastReceiver
 import android.content.Context

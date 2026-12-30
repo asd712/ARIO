@@ -1,4 +1,4 @@
-plugins {
+﻿plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("dev.flutter.flutter-gradle-plugin")
@@ -16,7 +16,7 @@ val releaseSigningConfigured =
     project.file(releaseKeystorePath).isFile
 
 android {
-    namespace = "com.example.av_assistant"
+    namespace = "io.github.asd712.ario"
     compileSdk = flutter.compileSdkVersion
     buildToolsVersion = "36.0.0"
     ndkVersion = flutter.ndkVersion
@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.av_assistant"
+        applicationId = "io.github.asd712.ario"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
