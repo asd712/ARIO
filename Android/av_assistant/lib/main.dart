@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_interpolation_to_compose_strings
 import 'dart:async';
+import 'dart:math' as math;
 import 'services/av_ai_provider_manager.dart';
 import 'services/av_free_ai_provider_catalog.dart';
 import 'package:flutter/material.dart';
@@ -21,25 +22,25 @@ class AVAssistantApp extends StatelessWidget {
   const AVAssistantApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'AV',
+        title: 'AV Android',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
           fontFamily: 'AVArabic',
-          brightness: Brightness.light,
-          scaffoldBackgroundColor: const Color(0xFF081A33),
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: const Color(0xFF050B18),
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF2878F0),
-            brightness: Brightness.light,
-            surface: const Color(0xFFF8FBFF),
+            seedColor: const Color(0xFF087BFF),
+            brightness: Brightness.dark,
+            surface: const Color(0xFF091A35),
           ),
           appBarTheme: const AppBarTheme(
-            backgroundColor: Color(0xFF0B2040),
-            foregroundColor: Color(0xFFF2F7FF),
+            backgroundColor: Color(0xFF050D20),
+            foregroundColor: Color(0xFFEAF3FF),
             elevation: 0,
           ),
           cardTheme: CardThemeData(
-            color: const Color(0xFFFFFFFF),
+            color: const Color(0xFF0B1B36),
             elevation: 1,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
@@ -1728,7 +1729,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: const Color(0xFF0B1B36),
       builder: (sheetContext) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -1740,7 +1741,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                   style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF18313A))),
+                      color: Color(0xFFE5F0FF))),
               const SizedBox(height: 12),
               GridView.count(
                 crossAxisCount: 4,
@@ -1808,8 +1809,8 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                             children: [
                               CircleAvatar(
                                 radius: 25,
-                                backgroundColor: const Color(0xFFF1F3F5),
-                                foregroundColor: const Color(0xFF586875),
+                                backgroundColor: const Color(0xFF12366A),
+                                foregroundColor: const Color(0xFFB8D5FF),
                                 child: Icon(app.$3, size: 25),
                               ),
                               const SizedBox(height: 7),
@@ -1834,7 +1835,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFF07152D),
       builder: (sheetContext) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 20),
@@ -1954,16 +1955,16 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
         appBar: AppBar(
           title: const Row(children: [
             CircleAvatar(
-              backgroundColor: Color(0xFF344451),
+              backgroundColor: Color(0xFF12366A),
               foregroundColor: Colors.white,
               child: Text('AV', style: TextStyle(fontWeight: FontWeight.w900)),
             ),
             SizedBox(width: 12),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('دستیار AV',
+              Text('AV Android',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
               Text('دستیار هوشمند فارسی',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF66818A))),
+                  style: TextStyle(fontSize: 11, color: Color(0xFF8FB8F4))),
             ]),
           ]),
           actions: [
@@ -2006,248 +2007,299 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
               colors: [Color(0xFF0A2144), Color(0xFF102F5C), Color(0xFF081A33)],
             ),
           ),
-          child: Column(children: [
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.fromLTRB(14, 10, 14, 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFEAF2FF),
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: const Color(0xFFBDD5F5)),
+          child: Stack(children: [
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(painter: _AVDotWavePainter()),
               ),
-              child: Row(children: [
-                Icon(_listening ? Icons.graphic_eq : Icons.waving_hand_outlined,
-                    color: const Color(0xFF2868C7)),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: Text(_status,
-                      style: const TextStyle(
-                          fontSize: 12, color: Color(0xFF24464C))),
+            ),
+            Column(children: [
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B1D3A),
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: const Color(0xFF1768D9)),
                 ),
-                if (_ready)
-                  const Icon(Icons.check_circle,
-                      color: Color(0xFF667581), size: 18)
-                else if (_loading)
-                  const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2)),
-              ]),
-            ),
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFFFFF),
-                borderRadius: BorderRadius.circular(13),
-                border: Border.all(color: const Color(0xFFBDD5F5)),
-              ),
-              child: Column(
-                children: [
-                  Row(children: [
-                    Icon(
-                      _remoteClient.isConnected
-                          ? Icons.desktop_windows_rounded
-                          : Icons.desktop_access_disabled_rounded,
-                      color: _remoteClient.isConnected
-                          ? const Color(0xFF667581)
-                          : const Color(0xFF789099),
-                      size: 19,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        _remoteClient.connectionMessage,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFF24464C),
-                        ),
-                      ),
-                    ),
-                    if (_remoteClient.isConnected)
-                      TextButton(
-                        onPressed: _disconnectArio,
-                        child: const Text('قطع اتصال'),
-                      )
-                    else
-                      TextButton.icon(
-                        onPressed: _remoteBusy ? null : _discoverArio,
-                        icon: _remoteBusy
-                            ? const SizedBox(
-                                width: 14,
-                                height: 14,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Icon(Icons.search, size: 16),
-                        label: const Text('پیدا کردن ARIO'),
-                      ),
-                  ]),
-                  if (_discoveredArio.isNotEmpty)
-                    ..._discoveredArio.map((endpoint) => ListTile(
-                          dense: true,
-                          contentPadding:
-                              const EdgeInsets.symmetric(horizontal: 4),
-                          title: Text(endpoint.deviceName,
-                              style: const TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.w700)),
-                          subtitle: Text(
-                            '${endpoint.address}:${endpoint.port}  â€¢  WSS/TLS',
-                            textDirection: TextDirection.ltr,
-                            style: const TextStyle(fontSize: 10),
-                          ),
-                          trailing: TextButton(
-                            onPressed: _remoteBusy
-                                ? null
-                                : () => _connectToArio(endpoint),
-                            child: const Text('اتصال'),
-                          ),
-                        )),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 5),
-              child: Row(
-                children: [
-                  const Expanded(
-                    child: Text('گفت‌وگو',
-                        style: TextStyle(
-                            color: Color(0xFF18313A),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800)),
-                  ),
-                  if (_liveConversation)
-                    Text(_speaking ? 'در حال پخش پاسخ...' : 'مکالمهٔ زنده فعال',
-                        style: const TextStyle(
-                            color: Color(0xFF586875), fontSize: 11)),
-                ],
-              ),
-            ),
-            Expanded(
-              child: ListView.builder(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(14, 4, 14, 10),
-                itemCount: _messages.length,
-                itemBuilder: (context, index) {
-                  final message = _messages[index];
-                  final user = message.fromUser;
-                  return Align(
-                    alignment:
-                        user ? Alignment.centerLeft : Alignment.centerRight,
-                    child: Container(
-                      constraints: const BoxConstraints(maxWidth: 320),
-                      margin: const EdgeInsets.symmetric(vertical: 4),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: user
-                            ? const Color(0xFFE8EDF1)
-                            : const Color(0xFFFFFFFF),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: user
-                              ? const Color(0xFFD4DDE3)
-                              : const Color(0xFFE1EAED),
-                        ),
-                      ),
-                      child: Text(message.text,
-                          style: const TextStyle(
-                              height: 1.6, color: Color(0xFF243B43))),
-                    ),
-                  );
-                },
-              ),
-            ),
-            SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 7, 12, 10),
                 child: Row(children: [
-                  IconButton(
-                    tooltip: 'توقف پخش صدا',
-                    onPressed: _speaking ? _stopSpeech : null,
-                    visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.stop_circle_outlined),
-                  ),
-                  IconButton.filled(
-                    onPressed: _toggleMic,
-                    style: IconButton.styleFrom(
-                      backgroundColor: _listening
-                          ? const Color(0xFFD94B4B)
-                          : const Color(0xFF344451),
-                      minimumSize: const Size(50, 50),
-                    ),
-                    icon: Icon(
-                        _listening ? Icons.stop_rounded : Icons.mic_rounded),
-                  ),
-                  const SizedBox(width: 5),
-                  IconButton.filled(
-                    tooltip: _liveConversation
-                        ? 'پایان گفت‌وگوی زنده'
-                        : 'شروع گفت‌وگوی زنده',
-                    onPressed: _toggleLiveConversation,
-                    style: IconButton.styleFrom(
-                      backgroundColor: _liveConversation
-                          ? const Color(0xFF586875)
-                          : const Color(0xFFE8EDF1),
-                      foregroundColor: _liveConversation
-                          ? Colors.white
-                          : const Color(0xFF344451),
-                      minimumSize: const Size(44, 50),
-                    ),
-                    icon: Icon(
-                      _liveConversation
-                          ? Icons.graphic_eq_rounded
-                          : Icons.headset_mic_rounded,
-                    ),
-                  ),
-                  const SizedBox(width: 5),
+                  Icon(
+                      _listening
+                          ? Icons.graphic_eq
+                          : Icons.waving_hand_outlined,
+                      color: const Color(0xFF48A4FF)),
+                  const SizedBox(width: 9),
                   Expanded(
-                    child: TextField(
-                      controller: _input,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      style: const TextStyle(color: Color(0xFF18313A)),
-                      decoration: InputDecoration(
-                        hintText: 'پیامت رو بنویس...',
-                        hintStyle: const TextStyle(color: Color(0xFF789099)),
-                        filled: true,
-                        fillColor: Colors.white,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(18),
-                          borderSide:
-                              const BorderSide(color: Color(0xFFDCE7EA)),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(18),
-                          borderSide:
-                              const BorderSide(color: Color(0xFFDCE7EA)),
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 13),
-                      ),
-                    ),
+                    child: Text(_status,
+                        style: const TextStyle(
+                            fontSize: 12, color: Color(0xFFC1D8FA))),
                   ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    onPressed: _send,
-                    style: IconButton.styleFrom(
-                      backgroundColor: const Color(0xFF647481),
-                      minimumSize: const Size(50, 50),
-                    ),
-                    icon: const Icon(Icons.send_rounded),
-                  ),
+                  if (_ready)
+                    const Icon(Icons.check_circle,
+                        color: Color(0xFF4D9AFF), size: 18)
+                  else if (_loading)
+                    const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2)),
                 ]),
               ),
-            ),
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B1B36),
+                  borderRadius: BorderRadius.circular(13),
+                  border: Border.all(color: const Color(0xFF1768D9)),
+                ),
+                child: Column(
+                  children: [
+                    Row(children: [
+                      Icon(
+                        _remoteClient.isConnected
+                            ? Icons.desktop_windows_rounded
+                            : Icons.desktop_access_disabled_rounded,
+                        color: _remoteClient.isConnected
+                            ? const Color(0xFF667581)
+                            : const Color(0xFF789099),
+                        size: 19,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _remoteClient.connectionMessage,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFFC1D8FA),
+                          ),
+                        ),
+                      ),
+                      if (_remoteClient.isConnected)
+                        TextButton(
+                          onPressed: _disconnectArio,
+                          child: const Text('قطع اتصال'),
+                        )
+                      else
+                        TextButton.icon(
+                          onPressed: _remoteBusy ? null : _discoverArio,
+                          icon: _remoteBusy
+                              ? const SizedBox(
+                                  width: 14,
+                                  height: 14,
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Icon(Icons.search, size: 16),
+                          label: const Text('پیدا کردن ARIO'),
+                        ),
+                    ]),
+                    if (_discoveredArio.isNotEmpty)
+                      ..._discoveredArio.map((endpoint) => ListTile(
+                            dense: true,
+                            contentPadding:
+                                const EdgeInsets.symmetric(horizontal: 4),
+                            title: Text(endpoint.deviceName,
+                                style: const TextStyle(
+                                    fontSize: 12, fontWeight: FontWeight.w700)),
+                            subtitle: Text(
+                              '${endpoint.address}:${endpoint.port}  â€¢  WSS/TLS',
+                              textDirection: TextDirection.ltr,
+                              style: const TextStyle(fontSize: 10),
+                            ),
+                            trailing: TextButton(
+                              onPressed: _remoteBusy
+                                  ? null
+                                  : () => _connectToArio(endpoint),
+                              child: const Text('اتصال'),
+                            ),
+                          )),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 5),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text('گفت‌وگو',
+                          style: TextStyle(
+                              color: Color(0xFFE5F0FF),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800)),
+                    ),
+                    if (_liveConversation)
+                      Text(
+                          _speaking
+                              ? 'در حال پخش پاسخ...'
+                              : 'مکالمهٔ زنده فعال',
+                          style: const TextStyle(
+                              color: Color(0xFF9FC4FF), fontSize: 11)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 10),
+                  itemCount: _messages.length,
+                  itemBuilder: (context, index) {
+                    final message = _messages[index];
+                    final user = message.fromUser;
+                    return Align(
+                      alignment:
+                          user ? Alignment.centerLeft : Alignment.centerRight,
+                      child: Container(
+                        constraints: const BoxConstraints(maxWidth: 320),
+                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: user
+                              ? const Color(0xFF12366A)
+                              : const Color(0xFF0B1B36),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: user
+                                ? const Color(0xFF2860A8)
+                                : const Color(0xFF183C70),
+                          ),
+                        ),
+                        child: Text(message.text,
+                            style: const TextStyle(
+                                height: 1.6, color: Color(0xFFE4F0FF))),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 7, 12, 10),
+                  child: Row(children: [
+                    IconButton(
+                      tooltip: 'توقف پخش صدا',
+                      onPressed: _speaking ? _stopSpeech : null,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.stop_circle_outlined),
+                    ),
+                    IconButton.filled(
+                      onPressed: _toggleMic,
+                      style: IconButton.styleFrom(
+                        backgroundColor: _listening
+                            ? const Color(0xFFD94B4B)
+                            : const Color(0xFF087BFF),
+                        foregroundColor: Colors.white,
+                        elevation: 8,
+                        shadowColor: const Color(0xFF168BFF),
+                        shape: const CircleBorder(),
+                        minimumSize: const Size(56, 56),
+                      ),
+                      icon: Icon(
+                          _listening ? Icons.stop_rounded : Icons.mic_rounded),
+                    ),
+                    const SizedBox(width: 5),
+                    IconButton.filled(
+                      tooltip: _liveConversation
+                          ? 'پایان گفت‌وگوی زنده'
+                          : 'شروع گفت‌وگوی زنده',
+                      onPressed: _toggleLiveConversation,
+                      style: IconButton.styleFrom(
+                        backgroundColor: _liveConversation
+                            ? const Color(0xFF164C9D)
+                            : const Color(0xFF12366A),
+                        foregroundColor: _liveConversation
+                            ? Colors.white
+                            : const Color(0xFF9FC4FF),
+                        minimumSize: const Size(44, 50),
+                      ),
+                      icon: Icon(
+                        _liveConversation
+                            ? Icons.graphic_eq_rounded
+                            : Icons.headset_mic_rounded,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Expanded(
+                      child: TextField(
+                        controller: _input,
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: (_) => _send(),
+                        style: const TextStyle(color: Color(0xFFE5F0FF)),
+                        decoration: InputDecoration(
+                          hintText: 'پیامت رو بنویس...',
+                          hintStyle: const TextStyle(color: Color(0xFF8FB8F4)),
+                          filled: true,
+                          fillColor: const Color(0xFF0B1B36),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(18),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF1B5DB8)),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(18),
+                            borderSide:
+                                const BorderSide(color: Color(0xFF1B5DB8)),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 13),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton.filled(
+                      onPressed: _send,
+                      style: IconButton.styleFrom(
+                        backgroundColor: const Color(0xFF075FE8),
+                        minimumSize: const Size(50, 50),
+                      ),
+                      icon: const Icon(Icons.send_rounded),
+                    ),
+                  ]),
+                ),
+              ),
+            ]),
           ]),
         ),
       );
+}
+
+class _AVDotWavePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.fill;
+    for (var row = 0; row < 13; row++) {
+      for (var column = 0; column < 23; column++) {
+        final t = column / 22;
+        final x = size.width * (0.54 + t * 0.43);
+        final y = size.height * (0.02 + row * 0.018) +
+            math.sin(t * math.pi * 2.2 + row * 0.16) * 13;
+        final radius = 0.7 + (1 - t) * 1.25;
+        paint.color =
+            const Color(0xFF168BFF).withValues(alpha: 0.08 + (1 - t) * 0.28);
+        canvas.drawCircle(Offset(x, y), radius, paint);
+      }
+    }
+    for (var row = 0; row < 10; row++) {
+      for (var column = 0; column < 22; column++) {
+        final t = column / 21;
+        final x = size.width * (0.01 + t * 0.36);
+        final y = size.height * (0.90 + row * 0.012) -
+            math.sin(t * math.pi * 2.0 + row * 0.12) * 9;
+        paint.color =
+            const Color(0xFF168BFF).withValues(alpha: 0.07 + t * 0.22);
+        canvas.drawCircle(Offset(x, y), 0.8 + t * 1.1, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _AVDotWavePainter oldDelegate) => false;
 }
 
 class _FeatureActionCard extends StatelessWidget {
@@ -2267,7 +2319,7 @@ class _FeatureActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: Colors.white,
+        color: const Color(0xFF0B1B36),
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: onTap,
@@ -2276,12 +2328,12 @@ class _FeatureActionCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFC8DCF7)),
+              border: Border.all(color: const Color(0xFF1B5DB8)),
             ),
             child: Row(children: [
               CircleAvatar(
                 radius: 21,
-                backgroundColor: color.withOpacity(0.12),
+                backgroundColor: color.withValues(alpha: 0.12),
                 foregroundColor: color,
                 child: Icon(icon, size: 22),
               ),
@@ -2295,7 +2347,7 @@ class _FeatureActionCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: Color(0xFF18313A),
+                            color: Color(0xFFE5F0FF),
                             fontSize: 12,
                             fontWeight: FontWeight.w800)),
                     const SizedBox(height: 3),
