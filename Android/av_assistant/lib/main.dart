@@ -323,7 +323,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                 ),
                 const Text(
                   'فقط نام و شناسهٔ کنترل‌ها خوانده می‌شود؛ محتوای فیلدهای متنی یا رمزها خوانده نمی‌شود.',
-                  style: TextStyle(fontSize: 11, color: Colors.black54),
+                  style: TextStyle(fontSize: 11, color: Color(0xFF9BB7DC)),
                 ),
               ],
             ),
@@ -445,10 +445,10 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
         }
       }
     } catch (error) {
-      return 'Folder access failed: $error';
+      return 'دسترسی به پوشه ناموفق بود: $error';
     }
     if (picked.isEmpty) {
-      return 'No indexed files found. Select a folder to review its files.';
+      return 'فایلی فهرست نشده است. برای بررسی، یک پوشه انتخاب کنید.';
     }
     final orderedPicked = [...picked]..sort((a, b) =>
         ((b['size'] as num?)?.toInt() ?? 0)
@@ -456,30 +456,30 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
     final totalFolderBytes = orderedPicked.fold<int>(
         0, (sum, file) => sum + ((file['size'] as num?)?.toInt() ?? 0));
     final selected = <String>{};
-    if (!mounted) return 'Cancelled.';
+    if (!mounted) return 'عملیات لغو شد.';
     final approved = await showDialog<bool>(
           context: context,
           builder: (dialogContext) => StatefulBuilder(
             builder: (context, refresh) => AlertDialog(
-              title: const Text('Selected folder files'),
+              title: const Text('فایل‌های پوشهٔ انتخاب‌شده'),
               content: SizedBox(
                 width: double.maxFinite,
                 height: 360,
                 child: ListView(
                   children: [
-                    Text('Files: ' +
+                    Text('تعداد فایل‌ها: ' +
                         orderedPicked.length.toString() +
-                        ' | Total: ' +
+                        ' | حجم کل: ' +
                         _formatBytes(totalFolderBytes)),
                     Wrap(spacing: 8, children: [
                       TextButton(
                           onPressed: () => refresh(() => selected.addAll(
                               orderedPicked
                                   .map((file) => file['uri'].toString()))),
-                          child: const Text('Select all')),
+                          child: const Text('انتخاب همه')),
                       TextButton(
                           onPressed: () => refresh(selected.clear),
-                          child: const Text('Clear selection')),
+                          child: const Text('پاک‌کردن انتخاب')),
                     ]),
                     ...orderedPicked.map((file) {
                       final uri = file['uri'].toString();
@@ -529,7 +529,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
       final count = await VoiceBridge.deletePickedFiles(selected.toList());
       return '\u{62f}\u{631}\u{62e}\u{648}\u{627}\u{633}\u{62a} \u{62d}\u{630}\u{641} $count \u{641}\u{627}\u{6cc}\u{644} \u{62a}\u{627}\u{6cc}\u{6cc}\u{62f} \u{634}\u{62f}.';
     } catch (error) {
-      return 'Delete failed: $error';
+      return 'حذف فایل ناموفق بود: $error';
     }
   }
 
@@ -752,14 +752,15 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                       children: [
                         Text(
                             '\u{62a}\u{639}\u{62f}\u{627}\u{62f} \u{641}\u{627}\u{6cc}\u{644}\u{200c}\u{647}\u{627}\u{6cc} \u{642}\u{627}\u{628}\u{644} \u{628}\u{631}\u{631}\u{633}\u{6cc}: ${files.length}'),
-                        Text('Indexed media size: ${_formatBytes(totalBytes)}'),
+                        Text(
+                            'حجم رسانه‌های فهرست‌شده: ${_formatBytes(totalBytes)}'),
                         if (storageStats.isNotEmpty) ...[
                           Text(
-                              'Total storage: ${_formatBytes(storageStats['totalBytes'] ?? 0)}'),
+                              'ظرفیت کل حافظه: ${_formatBytes(storageStats['totalBytes'] ?? 0)}'),
                           Text(
-                              'Available: ${_formatBytes(storageStats['availableBytes'] ?? 0)}'),
+                              'فضای خالی: ${_formatBytes(storageStats['availableBytes'] ?? 0)}'),
                           Text(
-                              'Used: ${_formatBytes(storageStats['usedBytes'] ?? 0)}'),
+                              'فضای استفاده‌شده: ${_formatBytes(storageStats['usedBytes'] ?? 0)}'),
                         ],
                         const SizedBox(height: 12),
                         if (recommendations.isNotEmpty) ...[
@@ -768,12 +769,11 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                               style:
                                   const TextStyle(fontWeight: FontWeight.bold)),
                           const Text(
-                              '??? ???????? ????? ?????????? ?????????? ???????? ??????? ???????? ????? ? ????? ???? ?????? ?? ??? ????????.'),
+                              'این موارد فقط پیشنهاد بازبینی هستند؛ هیچ فایلی بدون تأیید شما حذف نمی‌شود.'),
                           const SizedBox(height: 8),
                         ],
                         if (safeTemporary.isNotEmpty) ...[
-                          const Text(
-                              '???????? ???? ? ????? ?????????? (??????????????)',
+                          const Text('فایل‌های موقت (اختیاری)',
                               style: TextStyle(fontWeight: FontWeight.bold)),
                           ...safeTemporary.map((candidate) {
                             final uri = candidate.uri;
@@ -788,9 +788,9 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                               contentPadding: EdgeInsets.zero,
                               value: selectedLargeUris.contains(uri),
                               title: Text(candidate.file['name']?.toString() ??
-                                  'Temporary file'),
+                                  'فایل موقت'),
                               subtitle: Text(
-                                  '???? ????/???? ????? ? $ageDays ??? ? ' +
+                                  'آخرین تغییر: $ageDays روز پیش · ' +
                                       _formatBytes(candidate.sizeBytes)),
                               onChanged: (value) => refresh(() {
                                 if (value == true) {
@@ -837,7 +837,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                           const Divider(),
                         ],
                         if (largeFiles.isNotEmpty) ...[
-                          const Text('Large files (100 MB or more)',
+                          const Text('فایل‌های حجیم (۱۰۰ مگابایت یا بیشتر)',
                               style: TextStyle(fontWeight: FontWeight.bold)),
                           ...largeFiles.map((file) {
                             final uri = file['uri'].toString();
@@ -866,7 +866,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                           const Divider(),
                         ],
                         const Text(
-                            'Scope: only indexed shared media is listed.'),
+                            'محدودهٔ بررسی: فقط رسانه‌های مشترکِ فهرست‌شده نمایش داده می‌شوند.'),
                         ...categories.entries.map((entry) {
                           final bytes = entry.value.fold<int>(
                               0,
@@ -993,26 +993,26 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
       files = await VoiceBridge.scanStorage();
       files = _mergeSearchFiles(files, await VoiceBridge.listPickedFiles());
     } catch (error) {
-      return 'File search failed: $error';
+      return 'جست‌وجوی فایل ناموفق بود: $error';
     }
     final engine = FileSearchEngine();
     final criteria = engine.parse(query);
     var matches = engine.filter(files, criteria);
     if (matches.isEmpty) {
-      if (!mounted) return 'Cancelled.';
+      if (!mounted) return 'عملیات لغو شد.';
       final choose = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Search another folder?'),
-          content: const Text(
-              'No matches in indexed storage or the previously selected folder.'),
+          title: const Text('جست‌وجو در پوشهٔ دیگری؟'),
+          content:
+              const Text('در حافظهٔ فهرست‌شده یا پوشهٔ قبلی موردی پیدا نشد.'),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(dialogContext, false),
-                child: const Text('Cancel')),
+                child: const Text('انصراف')),
             TextButton(
                 onPressed: () => Navigator.pop(dialogContext, true),
-                child: const Text('Choose folder')),
+                child: const Text('انتخاب پوشه')),
           ],
         ),
       );
@@ -1025,14 +1025,14 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
             matches = engine.filter(files, criteria);
           }
         } catch (error) {
-          return 'Folder search failed: $error';
+          return 'جست‌وجوی پوشه ناموفق بود: $error';
         }
       }
     }
     if (matches.isEmpty) {
-      return 'No matching files were found in the accessible locations.';
+      return 'در مکان‌های قابل‌دسترسی فایلی مطابق جست‌وجو پیدا نشد.';
     }
-    if (!mounted) return 'Cancelled.';
+    if (!mounted) return 'عملیات لغو شد.';
     var sortMode = 'largest';
     await showDialog<void>(
       context: context,
@@ -1062,7 +1062,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
             }
           });
           return AlertDialog(
-            title: Text('Search results (${matches.length})'),
+            title: Text('نتایج جست‌وجو (${matches.length})'),
             content: SizedBox(
               width: double.maxFinite,
               height: 420,
@@ -1070,7 +1070,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                 children: [
                   Align(
                     alignment: Alignment.centerLeft,
-                    child: Text('Search query: $query',
+                    child: Text('عبارت جست‌وجو: $query',
                         maxLines: 2, overflow: TextOverflow.ellipsis),
                   ),
                   DropdownButton<String>(
@@ -1078,14 +1078,15 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                     value: sortMode,
                     items: const [
                       DropdownMenuItem(
-                          value: 'largest', child: Text('Largest first')),
+                          value: 'largest', child: Text('بزرگ‌ترین ابتدا')),
                       DropdownMenuItem(
-                          value: 'smallest', child: Text('Smallest first')),
-                      DropdownMenuItem(value: 'name', child: Text('Name A-Z')),
+                          value: 'smallest', child: Text('کوچک‌ترین ابتدا')),
                       DropdownMenuItem(
-                          value: 'newest', child: Text('Newest first')),
+                          value: 'name', child: Text('نام: الف تا ی')),
                       DropdownMenuItem(
-                          value: 'oldest', child: Text('Oldest first')),
+                          value: 'newest', child: Text('جدیدترین ابتدا')),
+                      DropdownMenuItem(
+                          value: 'oldest', child: Text('قدیمی‌ترین ابتدا')),
                     ],
                     onChanged: (value) {
                       if (value == null) return;
@@ -1096,7 +1097,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                        'Showing ${sorted.length > 100 ? 100 : sorted.length} of ${matches.length} files'),
+                        'نمایش ${sorted.length > 100 ? 100 : sorted.length} مورد از ${matches.length} فایل'),
                   ),
                   Expanded(
                     child: ListView.builder(
@@ -1106,7 +1107,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                         final modified =
                             (file['modifiedAtMillis'] as num?)?.toInt() ?? 0;
                         final dateLabel = modified <= 0
-                            ? 'Date unknown'
+                            ? 'تاریخ نامشخص'
                             : DateTime.fromMillisecondsSinceEpoch(modified)
                                 .toLocal()
                                 .toString()
@@ -1130,7 +1131,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
             actions: [
               TextButton(
                 onPressed: () => _browseSelectedFolder(),
-                child: const Text('Browse folders'),
+                child: const Text('مرور پوشه‌ها'),
               ),
               TextButton(
                 onPressed: () async {
@@ -1143,8 +1144,8 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                       if (mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                              content:
-                                  Text('No matching files in that folder.')),
+                              content: Text(
+                                  'در این پوشه فایل مطابق جست‌وجو پیدا نشد.')),
                         );
                       }
                       return;
@@ -1155,12 +1156,13 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                   } catch (error) {
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Folder search failed: $error')),
+                        SnackBar(
+                            content: Text('جست‌وجوی پوشه ناموفق بود: $error')),
                       );
                     }
                   }
                 },
-                child: const Text('Search another folder'),
+                child: const Text('جست‌وجو در پوشهٔ دیگر'),
               ),
               TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
@@ -1181,7 +1183,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Folder listing failed: $error')),
+          SnackBar(content: Text('نمایش محتوای پوشه ناموفق بود: $error')),
         );
       }
       return;
@@ -1191,7 +1193,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
               content: Text(
-                  'Choose a folder first or select a folder with accessible files.')),
+                  'ابتدا یک پوشه انتخاب کنید که فایل‌های آن قابل‌دسترسی باشند.')),
         );
       }
       return;
@@ -1232,7 +1234,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                   ));
           final segments = currentPath.split('/');
           return AlertDialog(
-            title: const Text('Folder browser'),
+            title: const Text('مرورگر پوشه‌ها'),
             content: SizedBox(
               width: double.maxFinite,
               height: 430,
@@ -1262,7 +1264,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                                       parts.take(parts.length - 1).join('/');
                                 }),
                         icon: const Icon(Icons.arrow_upward),
-                        label: const Text('Up'),
+                        label: const Text('رفتن به پوشهٔ بالاتر'),
                       ),
                       const Spacer(),
                       Text(
@@ -1325,12 +1327,12 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                            content: Text('Folder selection failed: $error')),
+                            content: Text('انتخاب پوشه ناموفق بود: $error')),
                       );
                     }
                   }
                 },
-                child: const Text('Choose another folder'),
+                child: const Text('انتخاب پوشهٔ دیگر'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
@@ -1353,17 +1355,17 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
             .split('.')
             .first;
     final uri = file['uri']?.toString() ?? '';
-    final mime = file['mime']?.toString() ?? 'Unknown';
+    final mime = file['mime']?.toString() ?? 'نامشخص';
     final path = file['path']?.toString() ?? '';
     final size = _formatBytes((file['size'] as num?)?.toInt() ?? 0);
     if (!mounted) return;
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(file['name']?.toString() ?? 'File details'),
+        title: Text(file['name']?.toString() ?? 'جزئیات فایل'),
         content: SingleChildScrollView(
           child: SelectableText(
-              'Size: $size\nType: $mime\nCategory: ${file['category'] ?? 'unknown'}\nModified: $date\nPath: ${path.isEmpty ? 'Unavailable' : path}'),
+              'حجم: $size\nنوع: $mime\nدسته‌بندی: ${file['category'] ?? 'نامشخص'}\nآخرین تغییر: $date\nمسیر: ${path.isEmpty ? 'در دسترس نیست' : path}'),
         ),
         actions: [
           TextButton(
@@ -1376,7 +1378,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                       ? '\u{641}\u{627}\u{6cc}\u{644} \u{628}\u{627} \u{628}\u{631}\u{646}\u{627}\u{645}\u{647} \u{645}\u{646}\u{627}\u{633}\u{628} \u{628}\u{627}\u{632} \u{634}\u{62f}.'
                       : '\u{628}\u{631}\u{627}\u{6cc} \u{627}\u{6cc}\u{646} \u{646}\u{648}\u{639} \u{641}\u{627}\u{6cc}\u{644} \u{628}\u{631}\u{646}\u{627}\u{645}\u{647} \u{645}\u{646}\u{627}\u{633}\u{628} \u{6cc}\u{627}\u{641}\u{62a} \u{646}\u{634}\u{62f} \u{6cc}\u{627} \u{641}\u{627}\u{6cc}\u{644} \u{642}\u{627}\u{628}\u{644} \u{641}\u{62a}\u{62d} \u{646}\u{6cc}\u{633}\u{62a}.')));
             },
-            child: const Text('Open'),
+            child: const Text('باز کردن'),
           ),
           TextButton(
               onPressed: () => Navigator.pop(dialogContext),
@@ -1553,11 +1555,13 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                 const SizedBox(height: 5),
                 TextField(
                   controller: controllers[id],
+                  textDirection: TextDirection.ltr,
+                  textAlign: TextAlign.left,
                   obscureText: true,
                   autocorrect: false,
                   enableSuggestions: false,
                   decoration: const InputDecoration(
-                    hintText: 'API Key',
+                    hintText: 'کلید دسترسی (API Key)',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -1720,8 +1724,8 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
       ('تماس تلفنی', 'phone', Icons.call_outlined),
       ('پیام‌ها', 'messages', Icons.sms_outlined),
       ('نقشه‌ها', 'maps', Icons.map_outlined),
-      ('Persian voice setup', 'tts_settings', Icons.record_voice_over_outlined),
-      ('Test Persian voice', 'tts_test', Icons.volume_up_outlined),
+      ('تنظیم صدای فارسی', 'tts_settings', Icons.record_voice_over_outlined),
+      ('آزمایش صدای فارسی', 'tts_test', Icons.volume_up_outlined),
       ('YouTube', 'youtube', Icons.play_circle_outline),
       ('WhatsApp', 'whatsapp', Icons.chat_outlined),
       ('Instagram', 'instagram', Icons.camera_alt_outlined),
@@ -1744,7 +1748,8 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                       color: Color(0xFFE5F0FF))),
               const SizedBox(height: 12),
               GridView.count(
-                crossAxisCount: 4,
+                crossAxisCount:
+                    MediaQuery.sizeOf(sheetContext).width < 360 ? 3 : 4,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 children: apps
@@ -1763,7 +1768,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                                 messenger.showSnackBar(
                                   const SnackBar(
                                       content: Text(
-                                          'Persian voice data is not ready. Install Persian in Text-to-speech settings, then return here.')),
+                                          'صدای فارسی آماده نیست. زبان فارسی را در تنظیمات تبدیل متن به گفتار نصب کنید و دوباره برگردید.')),
                                 );
                               } else {
                                 setState(() {
@@ -1790,8 +1795,8 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                                 }
                                 messenger.showSnackBar(SnackBar(
                                     content: Text(spoken
-                                        ? 'Persian speech test started.'
-                                        : 'Persian speech could not start.')));
+                                        ? 'آزمایش صدای فارسی شروع شد.'
+                                        : 'پخش آزمایشی صدای فارسی شروع نشد.')));
                               }
                               return;
                             }
@@ -1817,7 +1822,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                               Text(app.$1,
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
-                                      fontSize: 11, color: Color(0xFF29434B))),
+                                      fontSize: 11, color: Color(0xFFB8D5FF))),
                             ],
                           ),
                         ))
@@ -2063,7 +2068,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                             ? Icons.desktop_windows_rounded
                             : Icons.desktop_access_disabled_rounded,
                         color: _remoteClient.isConnected
-                            ? const Color(0xFF667581)
+                            ? const Color(0xFF48A4FF)
                             : const Color(0xFF789099),
                         size: 19,
                       ),
@@ -2107,7 +2112,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                                 style: const TextStyle(
                                     fontSize: 12, fontWeight: FontWeight.w700)),
                             subtitle: Text(
-                              '${endpoint.address}:${endpoint.port}  â€¢  WSS/TLS',
+                              '${endpoint.address}:${endpoint.port}  •  WSS/TLS',
                               textDirection: TextDirection.ltr,
                               style: const TextStyle(fontSize: 10),
                             ),
@@ -2152,9 +2157,11 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                     final user = message.fromUser;
                     return Align(
                       alignment:
-                          user ? Alignment.centerLeft : Alignment.centerRight,
+                          user ? Alignment.centerRight : Alignment.centerLeft,
                       child: Container(
-                        constraints: const BoxConstraints(maxWidth: 320),
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.sizeOf(context).width * 0.84,
+                        ),
                         margin: const EdgeInsets.symmetric(vertical: 4),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 10),
@@ -2189,6 +2196,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                       icon: const Icon(Icons.stop_circle_outlined),
                     ),
                     IconButton.filled(
+                      tooltip: _listening ? 'پایان ضبط صدا' : 'شروع فرمان صوتی',
                       onPressed: _toggleMic,
                       style: IconButton.styleFrom(
                         backgroundColor: _listening
@@ -2228,6 +2236,8 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                     Expanded(
                       child: TextField(
                         controller: _input,
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.right,
                         textInputAction: TextInputAction.send,
                         onSubmitted: (_) => _send(),
                         style: const TextStyle(color: Color(0xFFE5F0FF)),
@@ -2253,6 +2263,7 @@ class _AVAssistantHomeState extends State<AVAssistantHome> {
                     ),
                     const SizedBox(width: 8),
                     IconButton.filled(
+                      tooltip: 'ارسال پیام',
                       onPressed: _send,
                       style: IconButton.styleFrom(
                         backgroundColor: const Color(0xFF075FE8),

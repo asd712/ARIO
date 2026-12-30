@@ -4,6 +4,10 @@
 
 ARIO is a Persian-first voice and text assistant designed to make everyday computer and device tasks easier. It combines an Android application, a Windows desktop client, and a .NET Windows companion, with a focus on natural Persian interaction and practical local workflows.
 
+> **COMING SOON / ROADMAP: Control your Windows PC from an Android phone. iPhone and iOS support are also planned. This cross-device feature is not available in the current preview yet.**
+>
+> **به‌زودی در نقشهٔ راه ARIO: کنترل رایانهٔ Windows از طریق گوشی Android؛ پشتیبانی از iPhone و iOS نیز در برنامهٔ توسعه قرار دارد. این قابلیت هنوز در نسخهٔ فعلی فعال نیست.**
+
 ![ARIO Windows desktop application](docs/screenshots/ario-windows-desktop.png)
 
 ## Product at a glance
