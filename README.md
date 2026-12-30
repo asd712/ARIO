@@ -84,6 +84,15 @@ dotnet .\bin\Release\net10.0-windows\AVRemoteAgent.dll --self-test
 - **GitHub Actions:** latest `ARIO validation` workflow completed successfully.
 - **Application builds:** Android and Windows installable builds have been verified on the development machine.
 
+## Release status
+
+- **Windows:** `v0.1.0` preview assets (`ARIO-Windows-x64.zip` and its SHA-256 file) are uploaded to a GitHub Release draft. The package is portable and is not a Setup.exe installer.
+- **Android:** automated validation is green and the Flutter test suite passes (55 tests). A signed Android release APK is not attached to the GitHub Release yet; a debug or unsigned APK is not a distributable release artifact.
+- **Device verification:** microphone compatibility and Persian speech output still need confirmation on the intended target devices.
+- **Windows voice scope:** offline Persian Vosk input is included; automatic Persian/English detection and Windows text-to-speech are not included in this preview.
+- **Cross-device scope:** the Windows companion keeps remote transport disabled; the current security tests cover local primitives, not end-to-end remote communication.
+
+The release remains a draft until the Android artifact and device-level checks are complete.
 ## Security and integration
 
 The Windows companion keeps remote transport hard-disabled. Future Android-to-Windows communication is being developed around authenticated pairing, explicit user approval, and safe command authorization. The current security self-tests validate local command and credential primitives; they do not claim end-to-end remote transport security.
