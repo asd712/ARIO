@@ -109,3 +109,6 @@ The Windows companion keeps remote transport hard-disabled. Future Android-to-Wi
 ## License
 
 No project-wide open-source license has been selected. All rights remain with their respective owners; public visibility does not grant permission to reuse or redistribute the project source.
+## Search keywords
+
+ARIO is also relevant to searches for **AI assistant**, **voice assistant**, **desktop assistant**, **computer assistant**, **Windows assistant**, **Android assistant**, **Windows desktop app**, **Android app**, **Persian AI**, **Farsi voice assistant**, **offline voice assistant**, **speech recognition**, **text to speech (TTS)**, **speech to text (STT)**, **voice control**, **Flutter assistant**, and **cross-platform assistant**. The project combines Persian-language voice and text interaction with Android and Windows desktop workflows.
