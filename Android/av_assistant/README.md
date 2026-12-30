@@ -50,7 +50,7 @@ The Android client includes protocol and secure-storage building blocks for futu
 
 ## Project layout
 
-- `lib/` â€” Flutter application and assistant services.
-- `android/` â€” Android launcher and native Kotlin integrations.
-- `test/` â€” Flutter tests.
-- `THIRD_PARTY_NOTICES.md` â€” model and asset attribution.
+- `lib/` — Flutter application and assistant services.
+- `android/` — Android launcher and native Kotlin integrations.
+- `test/` — Flutter tests.
+- `THIRD_PARTY_NOTICES.md` — model and asset attribution.

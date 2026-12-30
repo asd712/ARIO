@@ -1,4 +1,4 @@
-# ARIO â€” Persian-First Voice Assistant for Android & Windows
+# ARIO — Persian-First Voice Assistant for Android & Windows
 
 [![ARIO validation](https://github.com/asd712/ARIO/actions/workflows/ci.yml/badge.svg)](https://github.com/asd712/ARIO/actions/workflows/ci.yml)
 
